@@ -1,516 +1,411 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hammersley helps small businesses use AI and automation to simplify everyday work and improve their processes.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hammersley | AI & Automation</title>
+  <meta name="description" content="Practical AI and automation solutions for small businesses.">
 
   <style>
     :root {
-      --navy: #101d2b;
-      --navy-light: #1b3043;
-      --ink: #172331;
-      --muted: #687583;
-      --paper: #f7f6f2;
+      --navy: #142638;
+      --navy-light: #20394e;
+      --cream: #f7f5f0;
       --white: #ffffff;
-      --copper: #b87953;
-      --line: #e4e2dc;
-      --max: 1160px;
+      --copper: #bd8b62;
+      --text: #263746;
+      --muted: #687783;
+      --border: #e4e1da;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .wrap {
-      width: min(var(--max), calc(100% - 48px));
-      margin: auto;
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
     }
 
     /* HEADER */
 
-    .topbar {
+    header {
+      background: var(--navy);
+      color: var(--white);
       position: sticky;
       top: 0;
-      z-index: 1000;
-      width: 100%;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
+      z-index: 100;
     }
 
-    .topbar-inner {
-      min-height: 84px;
+    .header-inner {
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 30px;
     }
 
-    .brand {
-      font-size: 1.25rem;
-      letter-spacing: .16em;
-      font-weight: 750;
-      color: var(--navy);
-    }
-
-    .brand small {
-      display: block;
-      font-size: .58rem;
-      letter-spacing: .2em;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 2px;
+    .logo {
+      color: var(--white);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
     }
 
     nav {
       display: flex;
+      align-items: center;
       gap: 30px;
-      align-items: center;
-      font-size: .88rem;
-      color: #45515d;
     }
 
-    nav a:hover { color: var(--copper); }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 13px 21px;
-      background: var(--copper);
-      color: white;
-      border-radius: 2px;
-      font-size: .88rem;
-      font-weight: 650;
-      transition: .2s;
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      opacity: 0.9;
     }
 
-    .button:hover {
-      background: #9f6341;
-      transform: translateY(-1px);
+    nav a:hover {
+      color: var(--copper);
     }
 
     /* HERO */
 
     .hero {
       background: var(--navy);
-      color: white;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-inner {
-      min-height: 590px;
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 50px;
-      padding-top: 65px;
-      padding-bottom: 75px;
-      position: relative;
-      z-index: 1;
+      color: var(--white);
+      padding: 105px 0 115px;
     }
 
     .eyebrow {
-      font-size: .72rem;
-      letter-spacing: .2em;
-      text-transform: uppercase;
       color: var(--copper);
-      font-weight: 700;
-    }
-
-    h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(3.2rem, 6.3vw, 5.8rem);
-      line-height: 1.02;
-      letter-spacing: -.045em;
-      margin: 22px 0;
-    }
-
-    h1 em {
-      font-style: normal;
-      color: #d4a486;
-    }
-
-    .hero-copy {
-      max-width: 590px;
-      color: #c4ccd3;
-      font-size: 1.08rem;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 34px;
-    }
-
-    .button.outline {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.35);
-      color: white;
-    }
-
-    .button.outline:hover {
-      background: white;
-      color: var(--navy);
-    }
-
-    .hero-note {
-      margin-top: 48px;
-      color: #aeb9c3;
-      font-size: .75rem;
-      letter-spacing: .08em;
-    }
-
-    .hero-art {
-      min-height: 350px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .orbit {
-      width: min(370px, 100%);
-      aspect-ratio: 1;
-      border: 1px solid rgba(212,164,134,.34);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-
-    .orbit:before,
-    .orbit:after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(212,164,134,.2);
-      border-radius: 50%;
-    }
-
-    .orbit:before { inset: 34px; }
-    .orbit:after { inset: 72px; }
-
-    .monogram {
-      font-family: Georgia, serif;
-      font-size: 8rem;
-      color: #d4a486;
-      letter-spacing: -.12em;
-      z-index: 1;
-    }
-
-    .orbit-label {
-      position: absolute;
-      bottom: 22px;
-      right: -8px;
-      background: var(--navy-light);
-      border: 1px solid rgba(255,255,255,.15);
-      padding: 11px 15px;
-      color: #dbe0e4;
-      font-size: .68rem;
-      letter-spacing: .12em;
       text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.08;
+      max-width: 800px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 19px;
+      color: #d7e0e7;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--copper);
+      color: var(--navy);
+      padding: 14px 25px;
+      border-radius: 3px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: #d2a77f;
     }
 
     /* GENERAL SECTIONS */
 
-    .section { padding: 100px 0; }
-
-    .section-head {
-      max-width: 720px;
-      margin-bottom: 45px;
+    section {
+      padding: 85px 0;
     }
 
-    h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      line-height: 1.12;
-      letter-spacing: -.035em;
-      margin: 15px 0;
-    }
-
-    .lead {
-      font-size: 1.06rem;
-      color: var(--muted);
+    .section-heading {
       max-width: 700px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: 36px;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 17px;
     }
 
     /* SERVICES */
 
-    .grid3 {
+    .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 22px;
     }
 
-    .service {
-      padding: 30px 28px 32px;
-      background: white;
-      border: 1px solid var(--line);
-      min-height: 250px;
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 5px;
     }
 
-    .num {
-      font-family: Georgia, serif;
-      font-size: 1.4rem;
-      color: var(--copper);
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 13px;
     }
 
-    .service h3 {
-      font-size: 1.08rem;
-      margin: 22px 0 10px;
-    }
-
-    .service p {
-      font-size: .93rem;
+    .service-card p {
       color: var(--muted);
-      margin: 0;
+      font-size: 15px;
     }
 
     /* APPROACH */
 
-    .dark-section { background: #eceae4; }
-
     .approach {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 80px;
-      align-items: start;
+      background: var(--white);
     }
 
     .steps {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 34px 38px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
     }
 
-    .step {
-      border-top: 1px solid #c9c5bc;
-      padding-top: 18px;
+    .step-number {
+      color: var(--copper);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
     }
-
-    .step .num { font-size: 1rem; }
 
     .step h3 {
-      font-size: 1.05rem;
-      margin: 12px 0 8px;
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
     }
 
     .step p {
-      font-size: .9rem;
       color: var(--muted);
-      margin: 0;
+      font-size: 15px;
     }
 
     /* ABOUT */
 
-    .about-copy p {
-      font-size: 1.03rem;
-      color: var(--muted);
-      margin-top: 0;
-      margin-bottom: 20px;
+    .about-content {
+      max-width: 760px;
     }
 
-    /* PROJECTS AND VIDEOS */
+    .about-content p {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    /* PROJECT BOXES */
 
     .projects {
+      background: var(--white);
+    }
+
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
-      align-items: start;
     }
 
     .project-card {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      padding: 30px;
+      border-radius: 5px;
     }
 
-    .project {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 26px;
-      min-height: 245px;
+    .project-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 13px;
     }
 
-    .tag {
-      display: inline-block;
-      padding: 5px 9px;
-      background: #f1e7df;
-      color: #8e593c;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      font-size: .62rem;
-      font-weight: 750;
-    }
-
-    .project h3 {
-      font-family: Georgia, serif;
-      font-size: 1.4rem;
-      font-weight: 400;
-      margin: 20px 0 10px;
-    }
-
-    .project p {
+    .project-card p {
       color: var(--muted);
-      font-size: .9rem;
-      margin-bottom: 0;
+      font-size: 15px;
     }
 
-    .project-video {
+    /* VIDEO SECTION - SEPARATE FROM PROJECT BOXES */
+
+    .video-section {
+      background: var(--cream);
+      padding-top: 70px;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+      align-items: start;
+    }
+
+    .video-card {
+      text-align: center;
+    }
+
+    .video-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 15px;
+    }
+
+    .video-frame {
       width: 100%;
       max-width: 300px;
       aspect-ratio: 9 / 16;
       margin: 0 auto;
-      background: #101d2b;
-      border-radius: 3px;
+      background: #101820;
+      border-radius: 5px;
       overflow: hidden;
     }
 
-    .project-video video {
+    .video-frame video {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #101d2b;
+      background: #101820;
+    }
+
+    .video-note {
+      max-width: 300px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .video-placeholder {
       width: 100%;
-      max-width: 300px;
-      aspect-ratio: 9 / 16;
-      margin: 0 auto;
-      background: #eceae4;
-      border: 1px dashed #c9c5bc;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      color: var(--muted);
-      font-size: .9rem;
       padding: 25px;
-    }
-
-    .disclaimer {
-      font-size: .78rem;
-      color: var(--muted);
-      margin-top: 30px;
+      color: #d7e0e7;
+      font-size: 15px;
+      text-align: center;
     }
 
     /* CONTACT */
 
-    .cta {
+    .contact {
       background: var(--navy);
-      color: white;
-      padding: 85px 0;
+      color: var(--white);
+      text-align: center;
     }
 
-    .cta-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 40px;
+    .contact h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
     }
 
-    .cta h2 {
-      max-width: 650px;
-      margin-bottom: 12px;
+    .contact p {
+      color: #d7e0e7;
+      font-size: 17px;
+      margin-bottom: 28px;
     }
 
-    .cta p {
-      color: #c4ccd3;
-      max-width: 700px;
-      margin: 0;
+    .contact a.email {
+      display: inline-block;
+      color: var(--copper);
+      font-size: 18px;
+      text-decoration: none;
+      margin-top: 20px;
     }
 
     /* FOOTER */
 
     footer {
-      background: #0b1520;
-      color: #aeb9c3;
-      padding: 30px 0;
-      font-size: .78rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .footer-brand {
-      color: white;
-      letter-spacing: .17em;
-      font-weight: 700;
+      background: #0e1c29;
+      color: #aebbc5;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 13px;
     }
 
     /* MOBILE */
 
     @media (max-width: 800px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding-top: 75px;
-      }
-
-      .hero-art { min-height: 280px; }
-      .orbit { width: 280px; }
-      .monogram { font-size: 7rem; }
-
-      .grid3,
-      .projects {
+      .services-grid,
+      .projects-grid,
+      .videos-grid {
         grid-template-columns: 1fr;
       }
 
-      .approach {
-        grid-template-columns: 1fr;
-        gap: 35px;
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .cta-inner { display: block; }
-      .cta .button { margin-top: 28px; }
-
-      .section { padding: 75px 0; }
-
-      nav { gap: 15px; }
-      nav a:not(.button) { display: none; }
-
-      .project-video,
-      .video-placeholder {
-        max-width: 280px;
+      .video-frame {
+        max-width: 320px;
       }
     }
 
-    @media (max-width: 480px) {
-      .wrap { width: min(var(--max), calc(100% - 34px)); }
-      .topbar-inner { min-height: 72px; }
-      .brand { font-size: 1.05rem; }
-      .steps { grid-template-columns: 1fr; }
-      .footer-inner { display: block; }
-      .footer-inner span {
-        display: block;
-        margin-top: 8px;
+    @media (max-width: 550px) {
+      .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+        gap: 12px;
+      }
+
+      nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 75px 0 85px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading h2,
+      .contact h2 {
+        font-size: 30px;
       }
     }
   </style>
@@ -518,274 +413,288 @@
 
 <body>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top">
-        HAMMERSLEY
-        <small>AI · AUTOMATION · INTELLIGENT WORKFORCE</small>
-      </a>
+  <!-- HEADER -->
 
-      <nav aria-label="Main navigation">
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">HAMMERSLEY</a>
+
+      <nav>
         <a href="#services">Services</a>
-        <a href="#about">About</a>
+        <a href="#approach">My approach</a>
         <a href="#projects">Projects</a>
-        <a class="button" href="#contact">Get in touch <span>↗</span></a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <!-- HERO -->
 
-    <!-- HERO -->
-
+  <main>
     <section class="hero">
-      <div class="wrap hero-inner">
-        <div>
-          <div class="eyebrow">Independent AI & automation consultancy</div>
+      <div class="container">
+        <div class="eyebrow">AI · AUTOMATION · INTELLIGENT WORKFORCE</div>
 
-          <h1>Intelligent systems.<br><em>Better ways to work.</em></h1>
+        <h1>Intelligent systems. Better ways to work.</h1>
 
-          <p class="hero-copy">
-            I help small and local businesses put AI and automation to practical use.
-            From simplifying repetitive tasks to connecting everyday tools, I build
-            solutions that save time and make running a business easier.
-          </p>
+        <p>
+          I help small businesses put AI and automation to practical use.
+          From reducing repetitive tasks to improving everyday processes,
+          I design systems that give you more time to focus on your business.
+        </p>
 
-          <div class="hero-actions">
-            <a class="button" href="#contact">Talk to me <span>↗</span></a>
-            <a class="button outline" href="#services">Explore my services <span>↓</span></a>
-          </div>
-
-          <div class="hero-note">
-            PERSONAL SERVICE &nbsp;·&nbsp; PRACTICAL SOLUTIONS &nbsp;·&nbsp; NO UNNECESSARY COMPLEXITY
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="Hammersley graphic">
-          <div class="orbit">
-            <div class="monogram">H.</div>
-            <div class="orbit-label">Intelligent systems. Human thinking.</div>
-          </div>
-        </div>
+        <a href="#contact" class="button">Let's talk</a>
       </div>
     </section>
 
     <!-- SERVICES -->
 
-    <section class="section wrap" id="services">
-      <div class="section-head">
-        <div class="eyebrow">How I can help</div>
-        <h2>Technology should make business simpler.</h2>
-        <p class="lead">
-          The best solution isn't always the most complicated one. I start by
-          understanding how your business works, then identify where practical
-          AI and automation could make a meaningful difference.
-        </p>
-      </div>
-
-      <div class="grid3">
-        <article class="service">
-          <div class="num">01</div>
-          <h3>AI & workflow automation</h3>
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">What I do</div>
+          <h2>Practical solutions to everyday problems.</h2>
           <p>
-            I connect everyday apps and automate repetitive tasks, handovers
-            and follow-ups — reducing manual work and avoidable errors.
+            I look at how your business works and identify where AI and
+            automation can make a genuine difference.
           </p>
-        </article>
+        </div>
 
-        <article class="service">
-          <div class="num">02</div>
-          <h3>Intelligent business systems</h3>
-          <p>
-            I use AI to organise information, support decisions and make
-            business knowledge easier to find and use.
-          </p>
-        </article>
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>AI & workflow automation</h3>
+            <p>
+              I connect the tools you already use to automate repetitive
+              tasks, reduce manual work and make processes more efficient.
+            </p>
+          </div>
 
-        <article class="service">
-          <div class="num">03</div>
-          <h3>Process improvement</h3>
-          <p>
-            I look at how work gets done, identify bottlenecks and find
-            opportunities to simplify processes and save time.
-          </p>
-        </article>
+          <div class="service-card">
+            <h3>Intelligent business systems</h3>
+            <p>
+              I build practical AI-powered systems that help you organise
+              information, handle enquiries and make better use of your data.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <h3>Process improvement</h3>
+            <p>
+              I review existing workflows, identify opportunities for
+              improvement and recommend solutions that make sense for
+              your business.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- APPROACH -->
 
-    <section class="section dark-section" id="approach">
-      <div class="wrap approach">
-        <div>
-          <div class="eyebrow">A straightforward approach</div>
-          <h2>Start with the problem. Not the technology.</h2>
-          <p class="lead">
-            AI is only useful when it solves a real problem. I work directly
-            with you to find a considered, practical solution that fits the
-            way your business operates.
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">My approach</div>
+          <h2>Simple, considered and practical.</h2>
+          <p>
+            No technology for technology's sake. I focus on solving
+            problems that are worth solving.
           </p>
         </div>
 
         <div class="steps">
-          <article class="step">
-            <div class="num">01 / Understand</div>
-            <h3>Listen and map</h3>
-            <p>I learn about your goals, current processes and where time or information gets lost.</p>
-          </article>
+          <div class="step">
+            <div class="step-number">01</div>
+            <h3>Listen and understand</h3>
+            <p>I learn how your business operates and where the frustrations are.</p>
+          </div>
 
-          <article class="step">
-            <div class="num">02 / Identify</div>
+          <div class="step">
+            <div class="step-number">02</div>
             <h3>Find the opportunity</h3>
-            <p>I identify practical improvements based on value, feasibility and your priorities.</p>
-          </article>
+            <p>I identify tasks and processes that could benefit from automation.</p>
+          </div>
 
-          <article class="step">
-            <div class="num">03 / Build</div>
-            <h3>Design and implement</h3>
-            <p>I build a focused solution, connect the right tools and test it against real-world scenarios.</p>
-          </article>
+          <div class="step">
+            <div class="step-number">03</div>
+            <h3>Build the solution</h3>
+            <p>I design, build and test a solution around your requirements.</p>
+          </div>
 
-          <article class="step">
-            <div class="num">04 / Handover</div>
-            <h3>Make it useful</h3>
-            <p>I explain how the solution works and help you understand how to use it confidently.</p>
-          </article>
+          <div class="step">
+            <div class="step-number">04</div>
+            <h3>Hand over and support</h3>
+            <p>I explain how everything works so you can use it with confidence.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ABOUT -->
 
-    <section class="section wrap" id="about">
-      <div class="approach">
-        <div>
-          <div class="eyebrow">Independent by design</div>
-          <h2>A personal approach to practical automation.</h2>
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A little about me</div>
+          <h2>Technology with a human perspective.</h2>
         </div>
 
-        <div class="about-copy">
+        <div class="about-content">
           <p>
-            Hammersley is an independent consultancy. When you get in touch,
-            you work directly with me — from the first conversation through
-            to designing, building and explaining a solution.
+            I'm an independent AI and automation consultant with a
+            background in education and leading teams.
           </p>
 
           <p>
-            My background in education and department leadership has given
-            me years of experience explaining complex ideas clearly, solving
-            practical problems and understanding the needs of the people
-            doing the work.
+            I'm interested in making technology genuinely useful:
+            understanding the problem first, choosing the right tools
+            and building something that works in the real world.
           </p>
 
           <p>
-            I believe AI should be useful, understandable and introduced
-            for a reason. It should make running a business easier, not
-            give you another complicated system to manage.
+            I work directly with you, from the initial conversation
+            through to implementation and handover.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS AND VIDEO DEMONSTRATIONS -->
+    <!-- PROJECT BOXES -->
 
-    <section class="section wrap" id="projects">
-      <div class="section-head">
-        <div class="eyebrow">Selected projects</div>
-        <h2>Practical ideas, built and demonstrated.</h2>
-        <p class="lead">
-          These demonstrations show how I approach everyday business
-          challenges using automation and AI. Each project is built around
-          a practical task, rather than technology for its own sake.
-        </p>
-      </div>
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Example projects</div>
+          <h2>See what automation can do.</h2>
+          <p>
+            Here are some examples of practical workflows I have built.
+          </p>
+        </div>
 
-      <div class="projects">
+        <div class="projects-grid">
 
-        <!-- PROJECT 1 -->
-
-        <div class="project-card">
-          <article class="project">
-            <span class="tag">Project demonstration</span>
+          <div class="project-card">
             <h3>Guest feedback analysis</h3>
             <p>
-              An automated workflow that processes guest feedback,
-              identifies recurring themes and turns comments into
-              useful insights for a hospitality business.
+              Automatically collect and analyse customer feedback,
+              identify common themes and turn responses into useful
+              business insights.
             </p>
-          </article>
-
-          <div class="project-video">
-            <video controls playsinline preload="metadata">
-              <source
-                src="https://bazm01.github.io/sweach/example_1.MP4"
-                type="video/mp4">
-              Your browser does not support HTML video.
-            </video>
           </div>
-        </div>
 
-        <!-- PROJECT 2 -->
-
-        <div class="project-card">
-          <article class="project">
-            <span class="tag">Project demonstration</span>
+          <div class="project-card">
             <h3>Clean customer data</h3>
             <p>
-              A workflow designed to organise customer information,
-              identify inconsistencies and reduce the time spent
-              manually cleaning and updating records.
+              Use automation and AI to organise incoming information,
+              identify inconsistencies and prepare cleaner,
+              more useful customer records.
             </p>
-          </article>
-
-          <div class="video-placeholder">
-            Video demonstration coming soon
           </div>
-        </div>
 
-        <!-- PROJECT 3 -->
-
-        <div class="project-card">
-          <article class="project">
-            <span class="tag">Project demonstration</span>
-            <h3>Genuine lead management</h3>
+          <div class="project-card">
+            <h3>Intelligent lead management</h3>
             <p>
-              An automated process for reviewing incoming enquiries,
-              identifying relevant leads and organising information
-              to make follow-up easier.
+              Capture incoming enquiries, extract important details
+              and organise potential leads so that opportunities
+              are less likely to be missed.
             </p>
-          </article>
-
-          <div class="video-placeholder">
-            Video demonstration coming soon
           </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS ARE BELOW ALL THREE PROJECT BOXES -->
+
+    <section class="video-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">See it in action</div>
+          <h2>Video demonstrations.</h2>
+          <p>
+            Watch the workflows running and see how the individual
+            automations work.
+          </p>
         </div>
 
-      </div>
+        <div class="videos-grid">
 
-      <p class="disclaimer">
-        These are demonstrations of workflows I have built. They illustrate
-        potential applications and are not claims of completed client projects
-        or measured business results.
-      </p>
+          <!-- VIDEO 1 -->
+
+          <div class="video-card">
+            <h3>Guest feedback analysis</h3>
+
+            <div class="video-frame">
+              <video controls playsinline preload="metadata">
+                <source
+                  src="https://bazm01.github.io/sweach/example_1.MP4"
+                  type="video/mp4">
+                Your browser cannot play this video.
+              </video>
+            </div>
+
+            <p class="video-note">
+              Demonstration of the guest feedback workflow.
+            </p>
+          </div>
+
+          <!-- VIDEO 2: ADD YOUR SECOND VIDEO URL HERE -->
+
+          <div class="video-card">
+            <h3>Clean customer data</h3>
+
+            <div class="video-frame">
+              <div class="video-placeholder">
+                Video demonstration coming soon
+              </div>
+            </div>
+
+            <p class="video-note">
+              Demonstration of the customer data workflow.
+            </p>
+          </div>
+
+          <!-- VIDEO 3: ADD YOUR THIRD VIDEO URL HERE -->
+
+          <div class="video-card">
+            <h3>Intelligent lead management</h3>
+
+            <div class="video-frame">
+              <div class="video-placeholder">
+                Video demonstration coming soon
+              </div>
+            </div>
+
+            <p class="video-note">
+              Demonstration of the lead management workflow.
+            </p>
+          </div>
+
+        </div>
+      </div>
     </section>
 
     <!-- CONTACT -->
 
-    <section class="cta" id="contact">
-      <div class="wrap cta-inner">
-        <div>
-          <div class="eyebrow">Start a conversation</div>
-          <h2>Let's find a smarter way to work.</h2>
-          <p>
-            Tell me what takes too much time, creates friction or feels
-            harder than it should. I'll help you explore whether AI or
-            automation could make a difference.
-          </p>
-        </div>
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Let's make your business work smarter.</h2>
+
+        <p>
+          Have a process you'd like to improve or an idea you'd like
+          to explore? I'd be happy to have a conversation.
+        </p>
 
         <a class="button" href="mailto:bazmadej@gmail.com">
-          Get in touch <span>↗</span>
+          Get in touch
+        </a>
+
+        <br>
+
+        <a class="email" href="mailto:bazmadej@gmail.com">
+          bazmadej@gmail.com
         </a>
       </div>
     </section>
@@ -795,16 +704,10 @@
   <!-- FOOTER -->
 
   <footer>
-    <div class="wrap footer-inner">
-      <div class="footer-brand">HAMMERSLEY</div>
-      <span>Independent AI & Automation Consultancy</span>
-      <span>© <span id="year"></span> Hammersley. All rights reserved.</span>
+    <div class="container">
+      © 2026 Hammersley. All rights reserved.
     </div>
   </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 
 </body>
 </html>
