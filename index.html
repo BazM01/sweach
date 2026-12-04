@@ -680,6 +680,18 @@
       </div>
     </section>
 
+    <script>
+  document.addEventListener('play', function(event) {
+    const videos = document.querySelectorAll('video');
+
+    videos.forEach(function(video) {
+      if (video !== event.target) {
+        video.pause();
+      }
+    });
+  }, true);
+</script>
+
     <!-- CONTACT -->
 
     <section class="contact" id="contact">
