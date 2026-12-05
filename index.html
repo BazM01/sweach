@@ -256,7 +256,43 @@
       color: var(--muted);
       font-size: 15px;
     }
+.support-bar {
+  background: #172B3A;
+  border-radius: 8px;
+  padding: 18px 25px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
 
+.support-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #D6B17D;
+  white-space: nowrap;
+}
+
+.support-icon {
+  font-size: 22px;
+  color: #C49A65;
+}
+
+.support-bar p {
+  color: #FFFFFF;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .support-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
     .projects { background: var(--white); }
 
     .projects-grid {
@@ -541,6 +577,17 @@
           </div>
         </div>
       </div>
+
+      <div class="support-bar">
+  <div class="support-heading">
+    <span class="support-icon">↗</span>
+    <strong>Ongoing support available</strong>
+  </div>
+  <p>
+    Additional guidance, adjustments and support available after handover,
+    whenever needed.
+  </p>
+</div>
     </section>
 
     <section class="projects" id="projects">
