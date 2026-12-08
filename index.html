@@ -79,6 +79,58 @@
       padding: 105px 0 115px;
     }
 
+    
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-content {
+  min-width: 0;
+}
+
+.launch-announcement {
+  background: #172B3A;
+  border: 1px solid #C49A65;
+  border-radius: 10px;
+  padding: 24px;
+  text-align: left;
+}
+
+.launch-label {
+  color: #D6B17D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.launch-announcement h3 {
+  color: #FFFFFF;
+  font-size: 20px;
+  margin: 12px 0 8px;
+}
+
+.launch-announcement p {
+  color: #D6D6D6;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 750px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .launch-announcement {
+    max-width: 100%;
+  }
+}
+
+
     .eyebrow {
       color: var(--copper);
       text-transform: uppercase;
@@ -454,17 +506,31 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">AI · AUTOMATION · INTELLIGENT WORKFORCE · HUMAN THINKING</div>
-        <h1>Intelligent systems. Better ways to work.</h1>
-        <p>
-          Practical AI and automation solutions that reduce repetitive work,
-          improve efficiency and give businesses more time to focus on what matters.
-        </p>
-        <a href="#contact" class="button">Explore the possibilities</a>
-      </div>
-    </section>
+
+<section class="hero">
+  <div class="container hero-layout">
+
+    <div class="hero-content">
+      <div class="eyebrow">AI · AUTOMATION · INTELLIGENT WORKFORCE · HUMAN THINKING</div>
+
+      <h1>Intelligent systems. Better ways to work.</h1>
+
+      <p>
+        Practical AI and automation solutions that reduce repetitive work,
+        improve efficiency and give businesses more time to focus on what matters.
+      </p>
+
+      <a href="#contact" class="button">Explore the possibilities</a>
+    </div>
+
+    <div class="launch-announcement">
+      <span class="launch-label">COMING JANUARY 2027</span>
+      <h3>A smarter way to work.</h3>
+      <p>Intelligent systems. Human thinking.</p>
+    </div>
+
+  </div>
+</section>
 
     <section id="services">
       <div class="container">
