@@ -33,14 +33,16 @@
     .page-shell { overflow: hidden; }
     .container { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
 
-header .nav {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  width: min(1120px, calc(100% - 44px));
-  margin: 0 auto;
-}
+<header>
+  <div class="container nav">
+    <a class="brand" href="https://hammersleysystems.co.uk/#">
+      HAMMERSLEY SYSTEMS
+    </a>
+    <a class="nav-link" href="https://hammersleysystems.co.uk">
+      Back to home&nbsp; ↗
+    </a>
+  </div>
+</header>
     .nav {
       min-height: 82px;
       display: flex;
@@ -53,9 +55,9 @@ header .nav {
       align-items: center;
       gap: 13px;
       text-decoration: none;
-      letter-spacing: .16em;
-      font-size: .92rem;
-      font-weight: 650;
+      letter-spacing: 1px;
+      font-size: 25px;
+      font-weight: 700;
     }
     .brand-mark {
       width: 39px; height: 39px;
@@ -86,7 +88,7 @@ header .nav {
         color: #FFFFFF;
       }
     .nav-link {
-      color: #FFFFFF);
+      color: #FFFFFF;
       text-decoration: none;
       font-size: .9rem;
       border-bottom: 1px solid transparent;
@@ -412,7 +414,7 @@ header .nav {
         <span class="brand-mark">H</span>
         <span>HAMMERSLEY<small>SYSTEMS</small></span>
       </a> -->
-        <a href="https://hammersleysystems.co.uk/#" class="logo"> HAMMERSLEY SYSTEMS
+        <a href="https://hammersleysystems.co.uk/#" class="brand"> HAMMERSLEY SYSTEMS
         </a>
       <a class="nav-link" href="https://hammersleysystems.co.uk">Back to home&nbsp; ↗</a>
     </div>
