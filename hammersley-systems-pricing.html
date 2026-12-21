@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clear, straightforward pricing for practical AI automation. Discover opportunities, build tailored systems or arrange ongoing support with Hammersley Systems.">
+  <title>Pricing | Hammersley Systems</title>
+  <style>
+    :root {
+      --navy: #101d30;
+      --navy-2: #172a42;
+      --navy-3: #223b57;
+      --gold: #d9ad63;
+      --gold-light: #f0cf91;
+      --cream: #f5f2eb;
+      --white: #fff;
+      --muted: #b9c4d1;
+      --ink: #172536;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 18px 50px rgba(0,0,0,.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--navy);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .page-shell { overflow: hidden; }
+    .container { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(16,29,48,.96);
+    }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      letter-spacing: .16em;
+      font-size: .92rem;
+      font-weight: 650;
+    }
+    .brand-mark {
+      width: 39px; height: 39px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: grid; place-items: center;
+      font-size: 1.2rem; font-weight: 700;
+      letter-spacing: 0;
+    }
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .59rem;
+      letter-spacing: .19em;
+      font-weight: 500;
+    }
+    .nav-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: .9rem;
+      border-bottom: 1px solid transparent;
+    }
+    .nav-link:hover { border-color: var(--gold); }
+
+    .hero {
+      position: relative;
+      padding: 92px 0 76px;
+      background:
+        radial-gradient(ellipse at 83% 20%, rgba(54,104,143,.25), transparent 35%),
+        linear-gradient(135deg, var(--navy), #14263d 72%, #192e47);
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: .73rem;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    h1 {
+      max-width: 790px;
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.65rem);
+      line-height: 1.06;
+      letter-spacing: -.045em;
+      font-weight: 680;
+    }
+    h1 span { color: var(--gold-light); }
+    .hero-copy {
+      max-width: 650px;
+      margin: 24px 0 0;
+      color: #d4dce5;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+    .hero-note {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      font-size: .91rem;
+    }
+    .hero-note::before {
+      content: "";
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    .pricing {
+      padding: 76px 0 86px;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .section-intro {
+      max-width: 690px;
+      margin-bottom: 38px;
+    }
+    .section-intro .eyebrow { color: #98703a; }
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.13;
+      letter-spacing: -.035em;
+    }
+    .section-intro p {
+      color: #596575;
+      margin: 16px 0 0;
+      font-size: 1.04rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+      align-items: stretch;
+    }
+    .card {
+      position: relative;
+      background: #fff;
+      border: 1px solid #e2ded5;
+      border-radius: 13px;
+      padding: 30px 27px 27px;
+      box-shadow: 0 9px 28px rgba(20,35,52,.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured {
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 14px 36px rgba(20,35,52,.12);
+      transform: translateY(-8px);
+    }
+    .popular {
+      position: absolute;
+      top: -13px; left: 25px;
+      background: var(--gold);
+      color: #172536;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: .68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .card-label {
+      color: #8b6a3e;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      font-weight: 750;
+    }
+    .price {
+      margin: 12px 0 2px;
+      color: var(--navy);
+      font-size: 2.65rem;
+      line-height: 1.1;
+      font-weight: 750;
+      letter-spacing: -.05em;
+    }
+    .price small {
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: #687382;
+    }
+    .price-caption { color: #687382; font-size: .86rem; }
+    .card h3 {
+      margin: 22px 0 8px;
+      color: var(--navy);
+      font-size: 1.18rem;
+    }
+    .card > p {
+      color: #5b6674;
+      font-size: .94rem;
+      margin: 0 0 18px;
+    }
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 25px;
+    }
+    .card li {
+      position: relative;
+      padding: 8px 0 8px 23px;
+      border-top: 1px solid #efede8;
+      color: #394656;
+      font-size: .9rem;
+    }
+    .card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #a87936;
+      font-weight: 800;
+    }
+    .card .button { margin-top: auto; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 5px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: .9rem;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: #294360; transform: translateY(-1px); }
+    .featured .button { background: #a87936; color: #fff; }
+    .featured .button:hover { background: #8d642d; }
+
+    .included {
+      padding: 78px 0;
+      background: var(--navy-2);
+    }
+    .included-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .included h2 { color: #fff; }
+    .included p { color: #c4ced9; }
+    .included-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 25px;
+    }
+    .included-item {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+    .included-item strong {
+      display: block;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+      font-size: .98rem;
+    }
+    .included-item span { color: #c4ced9; font-size: .9rem; }
+
+    .costs {
+      padding: 76px 0;
+      background: #f5f2eb;
+      color: var(--ink);
+    }
+    .costs h2 { max-width: 680px; }
+    .costs-intro { max-width: 720px; color: #596575; margin: 16px 0 30px; }
+    .cost-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding: 28px;
+      background: #fff;
+      border: 1px solid #e3ded4;
+      border-radius: 12px;
+    }
+    .cost-box h3 { color: var(--navy); margin: 0 0 8px; }
+    .cost-box p { color: #596575; margin: 0; font-size: .94rem; }
+    .cost-footnote { margin-top: 18px; color: #687382; font-size: .83rem; }
+
+    .roi {
+      padding: 78px 0;
+      background: linear-gradient(120deg, #14263d, #203a56);
+    }
+    .roi-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+    .roi h2 { color: #fff; }
+    .roi p { color: #c7d0da; }
+    .roi-panel {
+      padding: 30px;
+      border: 1px solid rgba(217,173,99,.55);
+      border-radius: 12px;
+      background: rgba(255,255,255,.045);
+    }
+    .roi-number {
+      color: var(--gold-light);
+      font-size: 3.2rem;
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+    .roi-panel p { margin-bottom: 0; font-size: .9rem; }
+    .roi-math {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .roi-math span { display: block; color: var(--muted); font-size: .78rem; }
+    .roi-math strong { color: #fff; font-size: 1.12rem; }
+
+    .cta {
+      padding: 78px 0;
+      text-align: center;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .cta h2 { max-width: 760px; margin: 0 auto; }
+    .cta p { max-width: 650px; margin: 18px auto 26px; color: #596575; }
+    .cta .button { background: #a87936; }
+    .cta .button:hover { background: #8d642d; }
+    footer {
+      padding: 27px 0;
+      background: #0b1625;
+      color: #9eabb9;
+      font-size: .82rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    footer a { color: var(--gold-light); text-decoration: none; }
+
+    @media (max-width: 850px) {
+      .cards { grid-template-columns: 1fr; gap: 22px; }
+      .card.featured { transform: none; }
+      .included-grid, .roi-inner { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 1120px); }
+      .hero { padding: 68px 0 60px; }
+      .pricing, .costs, .cta { padding: 60px 0; }
+      .included, .roi { padding: 60px 0; }
+      .nav { min-height: 72px; }
+      .brand { font-size: .78rem; }
+      .nav-link { font-size: .82rem; }
+      .included-list, .cost-box, .roi-math { grid-template-columns: 1fr; }
+      .card { padding: 27px 23px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-shell">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://hammersley.co.uk" aria-label="Hammersley Systems home">
+        <span class="brand-mark">H</span>
+        <span>HAMMERSLEY<small>SYSTEMS</small></span>
+      </a>
+      <a class="nav-link" href="https://hammersley.co.uk">Back to home&nbsp; ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Straightforward pricing · Practical AI · Real business needs</p>
+        <h1>Clear costs.<br><span>Smarter ways to work.</span></h1>
+        <p class="hero-copy">Practical AI automation doesn't have to mean a large, open-ended investment. Start with an assessment, commission a tailored solution, or arrange ongoing support.</p>
+        <div class="hero-note">Every project is scoped and priced before work begins.</div>
+      </div>
+    </section>
+
+    <section class="pricing">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Services &amp; pricing</p>
+          <h2>Choose the level of support that suits your business.</h2>
+          <p>Start small, understand the opportunities and decide what makes commercial sense. Prices below are guide prices; the final scope and quotation are agreed in advance.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-label">01 · Discover</div>
+            <div class="price">£99 <small>one-off</small></div>
+            <div class="price-caption">AI &amp; automation business audit</div>
+            <h3>Find the right opportunities.</h3>
+            <p>A practical review of business processes to identify where automation could save time, reduce manual work or improve consistency.</p>
+            <ul>
+              <li>Initial discussion about current processes</li>
+              <li>Review of repetitive tasks and bottlenecks</li>
+              <li>Prioritised automation opportunities</li>
+              <li>Indicative implementation costs</li>
+              <li>Practical recommendations and next steps</li>
+            </ul>
+            <a class="button" href="#contact">Discuss an audit</a>
+          </article>
+
+          <article class="card featured">
+            <div class="popular">A practical starting point</div>
+            <div class="card-label">02 · Build</div>
+            <div class="price">From £1,000</div>
+            <div class="price-caption">One-off design &amp; implementation</div>
+            <h3>A solution built around your business.</h3>
+            <p>A tailored automation designed, developed and tested around an agreed business process, then handed over ready to use.</p>
+            <ul>
+              <li>Agreed scope and fixed-price quotation</li>
+              <li>Design, development and testing</li>
+              <li>Connection to relevant business tools</li>
+              <li>Documentation and handover</li>
+              <li>Basic user guidance and launch support</li>
+              <li>30-day post-launch support for issues</li>
+            </ul>
+            <a class="button" href="#contact">Discuss a build</a>
+          </article>
+
+          <article class="card">
+            <div class="card-label">03 · Manage</div>
+            <div class="price">From £250<small>/month</small></div>
+            <div class="price-caption">Ongoing service &amp; support</div>
+            <h3>Keep your automation running smoothly.</h3>
+            <p>For businesses that prefer ongoing oversight, maintenance and support rather than managing the system themselves.</p>
+            <ul>
+              <li>Agreed hosting and system monitoring</li>
+              <li>Error alerts and troubleshooting</li>
+              <li>Routine maintenance and updates</li>
+              <li>Usage monitoring</li>
+              <li>Agreed support and improvement allowance</li>
+              <li>Service level defined before start</li>
+            </ul>
+            <a class="button" href="#contact">Discuss ongoing support</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="included">
+      <div class="container included-grid">
+        <div>
+          <p class="eyebrow">A straightforward process</p>
+          <h2>From first conversation to a working solution.</h2>
+          <p>Every project starts with the business problem, not the technology. The aim is a useful, reliable solution with clear costs and a sensible business case.</p>
+        </div>
+        <div class="included-list">
+          <div class="included-item">
+            <strong>1. Understand</strong>
+            <span>Identify the task, frustration or process that needs improving.</span>
+          </div>
+          <div class="included-item">
+            <strong>2. Recommend</strong>
+            <span>Assess whether automation is appropriate and explain the options.</span>
+          </div>
+          <div class="included-item">
+            <strong>3. Agree</strong>
+            <span>Confirm the scope, price, timescale and any ongoing costs before work starts.</span>
+          </div>
+          <div class="included-item">
+            <strong>4. Deliver</strong>
+            <span>Build, test and hand over the solution, or provide the agreed managed service.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="costs">
+      <div class="container">
+        <p class="eyebrow">No hidden surprises</p>
+        <h2>Know what the ongoing costs are before committing.</h2>
+        <p class="costs-intro">A build fee covers the agreed design and implementation. Some automations also need third-party services to run. These costs depend on the tools, usage and technical requirements of each project.</p>
+        <div class="cost-box">
+          <div>
+            <h3>One-off project costs</h3>
+            <p>The audit or implementation fee is agreed in advance. Any changes outside the agreed scope are quoted separately before additional work is undertaken.</p>
+          </div>
+          <div>
+            <h3>Possible running costs</h3>
+            <p>Depending on the solution, these may include hosting, AI model/API usage, software subscriptions or other third-party services. Costs are identified during scoping and are normally paid directly by the client to the provider.</p>
+          </div>
+        </div>
+        <p class="cost-footnote">Hosting and software requirements vary by project. No standard monthly platform cost is assumed; any expected costs will be explained in the quotation.</p>
+      </div>
+    </section>
+
+    <section class="roi">
+      <div class="container roi-inner">
+        <div>
+          <p class="eyebrow">Make the numbers work</p>
+          <h2>Automation should make business sense.</h2>
+          <p>Time saved is only part of the picture. A good business case may also include fewer errors, faster responses, more consistent processes and capacity to serve more customers.</p>
+          <p>Potential savings and payback periods are estimates, not guarantees. They should be based on the process, usage and realistic value of the time released.</p>
+        </div>
+        <div class="roi-panel">
+          <div class="roi-number">£300</div>
+          <p><strong>Illustrative monthly value of time saved</strong><br>For example: 10 hours saved each month, valued at £30 per hour.</p>
+          <div class="roi-math">
+            <div><span>Example build cost</span><strong>£1,000</strong></div>
+            <div><span>Illustrative payback</span><strong>3.3 months</strong></div>
+          </div>
+          <p style="font-size:.76rem; margin-top:17px;">Example only. Excludes hosting, API usage, subscriptions and other costs. Time released is not necessarily a direct cash saving.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <p class="eyebrow">Start with a conversation</p>
+        <h2>Have a process that's taking up too much time?</h2>
+        <p>Describe the task or business frustration. An initial conversation can help establish whether AI automation is suitable, what an approach might involve and the likely costs.</p>
+        <a class="button" href="https://hammersley.co.uk">Visit Hammersley Systems&nbsp; ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Hammersley Systems</span>
+      <span>AI · AUTOMATION · INTELLIGENT WORKFORCE · HUMAN THINKING</span>
+      <a href="https://hammersley.co.uk">hammersley.co.uk</a>
+    </div>
+  </footer>
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
