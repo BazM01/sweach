@@ -77,13 +77,20 @@
     }
     .nav-link:hover { border-color: var(--gold); }
 
-    .hero {
-      position: relative;
-      padding: 92px 0 76px;
-      background:
-        radial-gradient(ellipse at 83% 20%, rgba(54,104,143,.25), transparent 35%),
-        linear-gradient(135deg, var(--navy), #14263d 72%, #192e47);
-    }
+.hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(8, 17, 32, 0.95) 0%,
+      rgba(8, 17, 32, 0.75) 50%,
+      rgba(8, 17, 32, 0.25) 100%
+    ),
+    url("pricing-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
     .eyebrow {
       color: var(--gold);
       text-transform: uppercase;
