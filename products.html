@@ -40,10 +40,25 @@
       color: inherit;
     }
 
-    .container {
-      width: min(1120px, 90%);
-      margin: 0 auto;
-    }
+.container {
+  width: min(1120px, 90%); /* or calc(100% - 44px) on ALL 3 pages */
+  margin: 0 auto;
+}
+
+.header-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.site-nav {
+  margin-left: auto; /* anchors the right edge of the nav consistently */
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
 
     /* Shared header (matches index.html) */
     .site-header {
