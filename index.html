@@ -74,8 +74,33 @@
       font-size: 14px;
       opacity: 0.9;
     }
+  nav a:hover { color: var(--copper); }
 
-    nav a:hover { color: var(--copper); }
+        .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      letter-spacing: .16em;
+      font-size: .92rem;
+      font-weight: 650;
+    }
+    .brand-mark {
+      width: 39px; height: 39px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: grid; place-items: center;
+      font-size: 1.2rem; font-weight: 700;
+      letter-spacing: 0;
+    }
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .59rem;
+      letter-spacing: .19em;
+      font-weight: 500;
+    }
 
 .hero {
   background:
@@ -513,8 +538,10 @@
 <body>
   <header>
     <div class="container header-inner">
-    <a href="#" class="logo">HAMMERSLEY SYSTEMS </a>
-      </a>
+    <a href="index.html" class="brand">
+      <span class="brand-mark">H</span>
+      <span>HAMMERSLEY SYSTEMS</span>
+    </a>
       <nav>
       <!--  <a href="#services">Services</a> -->
         <a href="#opportunity">The opportunity</a>
