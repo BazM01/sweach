@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore practical AI solutions from Hammersley Systems. From business administration and social media to customer support, data analysis and reporting.">
+  <title>Products | Hammersley Systems</title>
+
+  <style>
+    :root {
+      --navy: #172B3A;
+      --navy-2: #203746;
+      --navy-3: #294554;
+      --gold: #C49A65;
+      --gold-light: #E5C18F;
+      --cream: #f5f2eb;
+      --white: #ffffff;
+      --copper: #bd8b62;
+      --muted: #b9c4d1;
+      --text: #263744;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Shared header (matches index.html) */
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: .16em;
+      font-size: .92rem;
+      font-weight: 650;
+    }
+
+    .site-header .brand-mark {
+      width: 39px;
+      height: 39px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .site-header nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .site-header nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .site-header nav a:hover,
+    .site-header nav a[aria-current="page"] {
+      color: var(--copper);
+      opacity: 1;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(ellipse at 85% 20%, rgba(196,154,101,.13), transparent 38%),
+        linear-gradient(125deg, var(--navy), var(--navy-2));
+      color: var(--white);
+      padding: 85px 0 90px;
+      text-align: center;
+    }
+
+    .eyebrow,
+    .section-label {
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span { color: var(--gold-light); }
+
+    .hero-intro {
+      max-width: 690px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* INTRO */
+
+    .intro {
+      padding: 70px 0 35px;
+      text-align: center;
+    }
+
+    .intro .section-label {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .intro h2,
+    .category-heading h2,
+    .cta h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      color: var(--navy);
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.25;
+    }
+
+    .intro p {
+      max-width: 720px;
+      margin: 18px auto 0;
+      color: #64717a;
+      font-size: 15px;
+    }
+
+    /* CATEGORY NAVIGATION */
+
+    .category-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0 65px;
+    }
+
+    .category-nav a {
+      background: var(--white);
+      border: 1px solid #e4e2dc;
+      padding: 9px 14px;
+      color: var(--navy);
+      font-size: 11px;
+      transition: .2s;
+    }
+
+    .category-nav a:hover {
+      background: var(--navy);
+      color: var(--gold-light);
+      border-color: var(--navy);
+    }
+
+    /* PRODUCT SECTIONS */
+
+    .product-category {
+      padding: 0 0 75px;
+      scroll-margin-top: 102px;
+    }
+
+    .category-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 25px;
+      padding-bottom: 22px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(23,43,58,.15);
+    }
+
+    .category-heading .section-label {
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .category-heading h2 {
+      font-size: 30px;
+    }
+
+    .category-heading p {
+      max-width: 430px;
+      color: #687680;
+      font-size: 13px;
+    }
+
+    .category-number {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(23,43,58,.08);
+      border-radius: 3px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      min-height: 235px;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(23,43,58,.07);
+    }
+
+    .product-type {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    .product-card h3 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 11px;
+    }
+
+    .product-card p {
+      color: #65727b;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .product-outcome {
+      border-top: 1px solid #eceae5;
+      padding-top: 13px;
+      margin-top: auto;
+      color: #53616b;
+      font-size: 11px;
+    }
+
+    .product-outcome strong {
+      color: var(--navy);
+    }
+
+    /* AVAILABILITY NOTE */
+
+    .availability {
+      background: var(--navy);
+      color: var(--white);
+      padding: 55px 0;
+      margin-top: 0;
+    }
+
+    .availability-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .availability h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+
+    .availability p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-available { background: #81b99a; }
+    .dot-development { background: var(--gold-light); }
+    .dot-planned { background: #91a7b9; }
+
+    /* CTA */
+
+    .cta {
+      padding: 85px 0;
+      text-align: center;
+    }
+
+    .cta .section-label {
+      color: var(--gold);
+      margin-bottom: 13px;
+    }
+
+    .cta p {
+      max-width: 620px;
+      margin: 18px auto 28px;
+      color: #64717a;
+      font-size: 14px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 27px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background .2s;
+    }
+
+    .button:hover { background: var(--gold-light); }
+
+    /* FOOTER */
+
+    footer {
+      background: #112330;
+      color: var(--muted);
+      padding: 35px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    .footer-tagline {
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      color: var(--gold-light);
+    }
+
+    .footer-copy { font-size: 11px; }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 800px) {
+      .site-header nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .site-header .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+        gap: 12px;
+      }
+
+      .site-header nav a { font-size: 13px; }
+
+      .hero { padding: 70px 0; }
+
+      .category-heading {
+        align-items: flex-start;
+      }
+
+      .category-heading p { display: none; }
+
+      .product-grid { grid-template-columns: 1fr; }
+
+      .product-card { min-height: 0; }
+
+      .availability-inner { grid-template-columns: 1fr; gap: 30px; }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <span class="brand-mark">H</span>
+      <span>HAMMERSLEY SYSTEMS</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/#opportunity">The opportunity</a>
+      <a href="/products" aria-current="page">Products</a>
+      <a href="/hammersley-pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="intro">
+  <div class="container">
+    <div class="section-label">Products and services</div>
+    <h2>What could work better in your business?</h2>
+    <p>
+      From handling everyday administration to understanding business
+      performance, explore the areas where intelligent systems can
+      make a practical difference.
+    </p>
+  </div>
+</section>
+
+<nav class="container category-nav" aria-label="Product categories">
+  <a href="#admin">Admin & tasks</a>
+  <a href="#marketing">Social media</a>
+  <a href="#knowledge">Knowledge assistants</a>
+  <a href="#calls">Calls & reception</a>
+  <a href="#analysis">Data analysis</a>
+  <a href="#reports">Reports & dashboards</a>
+</nav>
+
+<!-- CATEGORY 1 -->
+
+<section class="container product-category" id="admin">
+  <div class="category-heading">
+    <div>
+      <div class="section-label">01 · Save time</div>
+      <h2>AI Admin & Task Automation</h2>
+      <p>Reduce repetitive work and spend less time on everyday administration.</p>
+    </div>
+    <div class="category-number">01</div>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-type">Customer enquiries</div>
+      <h3>Intelligent Enquiry Management</h3>
+      <p>
+        Capture new enquiries, filter out spam, organise customer details
+        and make sure potential customers receive a timely response.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Fewer missed opportunities and faster follow-up.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Email management</div>
+      <h3>Email Sorting & Response Assistant</h3>
+      <p>
+        Organise incoming emails, identify important messages, prepare
+        suggested replies and bring urgent requests to your attention.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Less time managing your inbox.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Documents & information</div>
+      <h3>Document & Form Processing</h3>
+      <p>
+        Extract useful information from forms, PDFs and documents,
+        then organise it in the systems your business already uses.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Less manual data entry.</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CATEGORY 2 -->
+
+<section class="container product-category" id="marketing">
+  <div class="category-heading">
+    <div>
+      <div class="section-label">02 · Stay visible</div>
+      <h2>Social Media & Marketing</h2>
+      <p>Create and manage marketing content more consistently, with less effort.</p>
+    </div>
+    <div class="category-number">02</div>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-type">Content creation</div>
+      <h3>Social Media Content Assistant</h3>
+      <p>
+        Turn business updates, ideas and existing material into draft
+        posts suitable for platforms such as Facebook, Instagram and LinkedIn.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Spend less time creating posts.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Video and content</div>
+      <h3>Video & Content Repurposing</h3>
+      <p>
+        Turn longer videos, podcasts and articles into shorter clips,
+        captions, summaries and ideas for future posts.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Get more value from existing content.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Planning and scheduling</div>
+      <h3>Social Media Planning Assistant</h3>
+      <p>
+        Prepare content calendars, organise draft posts and help
+        schedule approved content across your social media accounts.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> A more consistent online presence.</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CATEGORY 3 -->
+
+<section class="container product-category" id="knowledge">
+  <div class="category-heading">
+    <div>
+      <div class="section-label">03 · Find answers</div>
+      <h2>Knowledge Assistants</h2>
+      <p>Make your business information easier for customers and staff to access.</p>
+    </div>
+    <div class="category-number">03</div>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-type">Website support</div>
+      <h3>Website Question & Answer Assistant</h3>
+      <p>
+        Give website visitors a convenient way to ask questions
+        about your services, prices, opening times and business information.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Help customers find answers at any time.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Staff support</div>
+      <h3>Staff Information Assistant</h3>
+      <p>
+        Help employees find information in company documents,
+        instructions, policies and procedures by simply asking a question.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Less time searching for information.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Product information</div>
+      <h3>Product & Service Advice Assistant</h3>
+      <p>
+        Help customers understand your products and services,
+        compare options and identify what best meets their needs.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Make it easier for customers to choose.</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CATEGORY 4 -->
+
+<section class="container product-category" id="calls">
+  <div class="category-heading">
+    <div>
+      <div class="section-label">04 · Answer every opportunity</div>
+      <h2>AI Calls & Reception</h2>
+      <p>Help manage incoming calls, customer enquiries and appointment requests.</p>
+    </div>
+    <div class="category-number">04</div>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-type">Telephone answering</div>
+      <h3>AI Receptionist</h3>
+      <p>
+        Answer incoming calls, greet customers, respond to routine
+        questions and take messages when your team is unavailable.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Make sure calls don't go unanswered.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Missed calls</div>
+      <h3>Missed-Call Assistant</h3>
+      <p>
+        Automatically acknowledge missed calls, collect the reason
+        for calling and notify your business so someone can follow up.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Recover enquiries that might otherwise be lost.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Appointments</div>
+      <h3>Telephone Booking Assistant</h3>
+      <p>
+        Help callers request, change or cancel appointments
+        and check availability using your booking system.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Reduce time spent handling routine bookings.</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CATEGORY 5 -->
+
+<section class="container product-category" id="analysis">
+  <div class="category-heading">
+    <div>
+      <div class="section-label">05 · Understand your business</div>
+      <h2>Business Data Analysis</h2>
+      <p>Find useful insights, spot problems and understand what your business information is telling you.</p>
+    </div>
+    <div class="category-number">05</div>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-type">Customer feedback</div>
+      <h3>Customer Feedback Analyser</h3>
+      <p>
+        Analyse reviews, surveys and customer comments to identify
+        recurring issues, positive feedback and opportunities to improve.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Understand what customers really think.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Sales and customers</div>
+      <h3>Sales & Customer Insights</h3>
+      <p>
+        Examine sales and customer records to identify trends,
+        popular products, changing demand and potential opportunities.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Make better-informed business decisions.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Data checking</div>
+      <h3>Data Quality Checker</h3>
+      <p>
+        Identify missing information, duplicate records, inconsistent
+        entries and unusual figures in your spreadsheets and databases.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> More accurate and reliable business data.</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CATEGORY 6 -->
+
+<section class="container product-category" id="reports">
+  <div class="category-heading">
+    <div>
+      <div class="section-label">06 · See the bigger picture</div>
+      <h2>Business Reports & Dashboards</h2>
+      <p>Turn business information into clear reports and useful performance summaries.</p>
+    </div>
+    <div class="category-number">06</div>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-type">Regular reporting</div>
+      <h3>Automated Weekly Business Report</h3>
+      <p>
+        Receive a regular summary of key business figures,
+        changes, successes and issues that may need attention.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Stay informed without compiling reports manually.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Live information</div>
+      <h3>Business Performance Dashboard</h3>
+      <p>
+        Bring important business measures together in one clear,
+        visual screen that can be checked whenever needed.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> See important figures at a glance.</div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-type">Enquiries and sales</div>
+      <h3>Enquiry & Sales Report</h3>
+      <p>
+        See how many enquiries are received, where they come from,
+        how many become customers and where opportunities are being lost.
+      </p>
+      <div class="product-outcome"><strong>Benefit:</strong> Understand how effectively enquiries turn into sales.</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- AVAILABILITY -->
+
+<section class="availability">
+  <div class="container availability-inner">
+    <div>
+      <div class="section-label">Development and availability</div>
+      <h2>Practical solutions.<br>Built around your business.</h2>
+      <p>
+        These are examples of solutions that can be configured
+        around individual business requirements. Availability
+        depends on the system, integrations and testing required.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="cta" id="contact">
+  <div class="container">
+    <div class="section-label">Start a conversation</div>
+    <h2>Not sure what your business needs?</h2>
+    <p>
+      Every business is different. Start with the challenge,
+      the time-consuming task or the process that could work better.
+      The right solution can then be identified.
+    </p>
+    <a class="button"
+       href="https://whitehill.app.n8n.cloud/form/2c0ecbd4-2a4e-4fdf-bb25-ae58bf17f2e3"
+       target="_blank"
+       rel="noopener noreferrer">
+      Discuss your business
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">HAMMERSLEY SYSTEMS</div>
+      <div class="footer-tagline">
+        AI · AUTOMATION · INTELLIGENT WORKFORCE · HUMAN THINKING
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2026 Hammersley Systems
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
