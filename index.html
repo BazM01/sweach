@@ -26,7 +26,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; }
+
 
     body {
       font-family: Arial, Helvetica, sans-serif;
@@ -35,88 +35,86 @@
       line-height: 1.6;
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
 .container {
-  width: min(1120px, 90%); /* or calc(100% - 44px) on ALL 3 pages */
+  width: min(1120px, 90%);
   margin: 0 auto;
 }
 
-.header-inner {
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .header-inner {
   min-height: 82px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 30px;
 }
 
-.site-nav {
-  margin-left: auto; /* anchors the right edge of the nav consistently */
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: .16em;
+  font-size: .92rem;
+  font-weight: 650;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-header .brand:visited { color: var(--white); }
+
+.site-header .brand-mark {
+  width: 39px;
+  height: 39px;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.site-header nav {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 30px;
   flex-wrap: wrap;
 }
 
-    /* Shared header */
-    .site-header {
-      background: var(--navy);
-      color: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+.site-header nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.9;
+  transition: color .2s, opacity .2s;
+}
 
-    .site-header .header-inner {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-    }
+.site-header nav a:visited { color: var(--white); }
 
-    .gold-text {
-      color: #C49A65;
-    }
-
-    .site-header .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: var(--white);
-      text-decoration: none;
-      letter-spacing: .16em;
-      font-size: .92rem;
-      font-weight: 650;
-    }
-
-    .site-header .brand-mark {
-      width: 39px;
-      height: 39px;
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0;
-    }
-
-    .site-header nav {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .site-header nav a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 14px;
-      opacity: 0.9;
-    }
-
-    .site-header nav a:hover,
-    .site-header nav a[aria-current="page"] {
-      color: var(--copper);
-      opacity: 1;
-    }
+.site-header nav a:hover,
+.site-header nav a.active,
+.site-header nav a[aria-current="page"] {
+  color: var(--gold-light);
+  opacity: 1;
+}
 
     .hero {
       background:
