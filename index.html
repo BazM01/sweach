@@ -544,18 +544,19 @@ html {
 @media (max-width: 550px) {
   .site-header .container { width: 90%; }
   .site-header .header-inner {
-    flex-direction: column;
-    justify-content: center;
-    min-height: 72px;
-    padding: 16px 0;
-    gap: 12px;
+flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 72px;
+  padding: 16px 0;
+  gap: 12px;
   }
   .site-header .brand { font-size: 0.85rem; }
-  .site-header nav {
-    margin-left: 0;
-    width: 100%;
-    justify-content: center;
-    gap: 18px;
+  align-self: flex-end;
+  justify-content: flex-end;
+  margin-left: 0;
+  gap: 18px;
+  flex-wrap: wrap;
   }
   .site-header nav a { font-size: 13px; }
 
