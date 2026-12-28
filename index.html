@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hammersley Systems | AI & Automation</title>
+  <meta name="description" content="Practical AI and automation solutions that reduce repetitive work, improve efficiency and give businesses more time to focus on what matters.">
+
+  <style>
+    :root {
+      --navy: #172B3A;
+      --navy-2: #203746;
+      --navy-3: #294554;
+      --gold: #C49A65;
+      --gold-light: #E5C18F;
+      --cream: #f5f2eb;
+      --white: #ffffff;
+      --copper: #bd8b62;
+      --text: #263746;
+      --muted: #687783;
+      --border: #e4e1da;
+      --ink: #172536;
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 18px 50px rgba(0,0,0,.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Shared header */
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-header .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .gold-text {
+      color: #C49A65;
+    }
+
+    .site-header .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: .16em;
+      font-size: .92rem;
+      font-weight: 650;
+    }
+
+    .site-header .brand-mark {
+      width: 39px;
+      height: 39px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .site-header nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .site-header nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .site-header nav a:hover,
+    .site-header nav a[aria-current="page"] {
+      color: var(--copper);
+      opacity: 1;
+    }
+
+    .hero {
+      background:
+        linear-gradient(
+          rgba(15, 35, 50, 0.68),
+          rgba(15, 35, 50, 0.68)
+        ),
+        url("launch-background.png") center center / cover no-repeat;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .launch-announcement {
+      background: rgba(15, 35, 50, 0.82);
+      border: 1px solid #C49A65;
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+      margin-left: auto;
+      box-sizing: border-box;
+    }
+
+    .launch-label {
+      display: block;
+      color: #E5C18F;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      line-height: 1.4;
+      white-space: normal;
+    }
+
+    .launch-announcement h3 {
+      color: #FFFFFF;
+      font-size: 20px;
+      margin: 12px 0 8px;
+    }
+
+    .launch-announcement p {
+      color: #D6D6D6;
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 750px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .launch-announcement {
+        max-width: 100%;
+      }
+    }
+
+    .eyebrow {
+      color: var(--copper);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.08;
+      max-width: 800px;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      max-width: 690px;
+      font-size: 19px;
+      color: #FFFFFF;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--copper);
+      color: var(--navy);
+      padding: 14px 25px;
+      border-radius: 3px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .button:hover { background: #d2a77f; }
+
+    section { padding: 85px 0; }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 12px; }
+
+    .section-heading h2 {
+      font-size: 32px;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 5px;
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .stats-section {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .stats-section .section-heading h2 { color: var(--white); }
+    .stats-section .section-heading p { color: #d7e0e7; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .stat-card {
+      border: 1px solid rgba(255,255,255,0.18);
+      border-top: 3px solid var(--copper);
+      padding: 28px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .stat-number {
+      display: block;
+      color: var(--copper);
+      font-size: 48px;
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .stat-card p {
+      color: #e1e7eb;
+      font-size: 15px;
+    }
+
+    .stats-source {
+      color: #c3ced6;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    .stats-source a {
+      color: var(--copper);
+      text-decoration: underline;
+    }
+
+    .approach { background: var(--white); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: #f7f4ee;
+      border: 1px solid #b58a55;
+      border-radius: 8px;
+      padding: 25px 20px;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .step-number {
+      color: var(--copper);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .step h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .support-bar {
+      grid-column: 1 / -1;
+      background: #172B3A;
+      border-radius: 12px;
+      padding: 20px 18px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .support-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #D6B17D;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .support-icon {
+      font-size: 22px;
+      color: #C49A65;
+      flex-shrink: 0;
+    }
+
+    .support-bar p {
+      color: #FFFFFF;
+      font-size: 20px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 650px) {
+      .support-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .projects {
+      background: var(--white);
+      padding-top: 45px;
+      padding-bottom: 85px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      background: var(--cream);
+      padding: 30px;
+      border-radius: 5px;
+    }
+
+    .project-card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .video-section {
+      background: var(--cream);
+      padding-top: 70px;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+      align-items: start;
+    }
+
+    .video-card { text-align: center; }
+
+    .video-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 15px;
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      background: #101820;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #101820;
+    }
+
+    .video-note {
+      max-width: 300px;
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      color: #d7e0e7;
+      font-size: 17px;
+      margin: 0 auto 28px;
+      max-width: 650px;
+    }
+
+    footer {
+      background: #0e1c29;
+      color: #aebbc5;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 800px) {
+      .services-grid,
+      .stats-grid,
+      .projects-grid,
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .site-header nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .video-frame { max-width: 320px; }
+    }
+
+    @media (max-width: 550px) {
+      .site-header .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 18px 0;
+        gap: 12px;
+      }
+
+      .site-header nav a { font-size: 13px; }
+      .hero { padding: 75px 0 85px; }
+      section { padding: 65px 0; }
+      .steps { grid-template-columns: 1fr; }
+
+      .section-heading h2,
+      .contact h2 { font-size: 30px; }
+
+      .stat-number { font-size: 42px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">H</span>
+        <span>HAMMERSLEY SYSTEMS</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#opportunity">The opportunity</a>
+        <a href="/products">Products</a>
+        <a href="/hammersley-pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="eyebrow">AI · AUTOMATION · TUTORING · HUMAN THINKING</div>
+
+          <h1>Intelligent systems. <span class="gold-text">Better ways to work.</span></h1>
+
+          <p>
+            Practical AI and automation solutions that reduce repetitive work,
+            improve efficiency and give businesses more time to focus
+            on what matters.
+          </p>
+
+          <a href="#contact" class="button">Explore the possibilities</a>
+        </div>
+
+        <div class="launch-announcement">
+          <span class="launch-label">COMING JANUARY 2027</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Services</div>
+          <h2>Practical solutions to everyday problems.</h2>
+          <p>
+            Helping businesses reduce administration, improve customer processes and make better use of AI through practical automation solutions.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>AI & workflow automation</h3>
+            <p>
+              Connect the tools already used by a business to automate repetitive
+              tasks, reduce manual administration and make processes more efficient.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <h3>Intelligent systems</h3>
+            <p>
+              Use AI to manage customer enquiries, streamline repetitive tasks,
+              organise information, generate reports and
+              improve the day-to-day running of your business.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <h3>Smarter business processes</h3>
+            <p>
+              Streamline everyday operations, automate administration
+              and simplify repetitive tasks, giving you more time
+              to focus on growing your business.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section" id="opportunity">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">The opportunity</div>
+          <h2>AI adoption is growing. <br>So is the need for practical support.</h2>
+          <p>
+            Knowing what AI can do and putting it to practical use are two different
+            things.<br>UK government research highlights both the opportunity and the challenges.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number">32%</span>
+            <p>
+              of UK businesses surveyed were using at least one AI technology
+              in 2026 — double the 16% reported in 2025.
+            </p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-number">67%</span>
+            <p>
+              of businesses already adopting AI reported limitations in their
+              AI skills, expertise or knowledge.
+            </p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-number">71%</span>
+            <p>
+              of businesses adopting AI identified improved efficiency and
+              productivity as a motivation for using it.
+            </p>
+          </div>
+        </div>
+
+        <p class="stats-source">
+          Source: UK Government, <a href="https://www.gov.uk/government/publications/ai-adoption-survey-2026/ai-adoption-survey-report-2026-executive-summary" target="_blank" rel="noopener noreferrer">AI Adoption Survey 2026</a>.
+          The adoption figure covers surveyed businesses; the skills and motivation figures relate to businesses already adopting AI.
+        </p>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">The approach</div>
+          <h2>Simple, considered and practical.</h2>
+          <p>
+            No technology for technology's sake.<br>The focus is on solving
+            problems that are worth solving.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Understand</h3>
+            <p>Identify the tasks, processes and frustrations that take up valuable time.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Find the opportunity</h3>
+            <p>Identify where AI and automation can make a meaningful difference.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Build the solution</h3>
+            <p>Design, build and test a practical solution around the needs of the business.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <h3>Handover</h3>
+            <p>Provide a working system and clear guidance so it can be used with confidence.</p>
+          </div>
+
+          <div class="support-bar">
+            <div class="support-heading">
+              <span class="support-icon">↗</span>
+              <strong>Ongoing support available</strong>
+            </div>
+
+            <p>
+              Additional guidance, adjustments and support available after handover,
+              whenever needed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Example projects</div>
+          <h2>See what automation can do.</h2>
+          <p>
+            Examples of practical workflows demonstrating how AI and automation
+            can help reduce repetitive work and improve everyday processes.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <div class="project-card">
+            <h3>Customer feedback analysis</h3>
+            <p>
+              Automatically analyse customer feedback, identify common themes
+              and turn responses into useful business insights.
+            </p>
+          </div>
+
+          <div class="project-card">
+            <h3>Automated data checking</h3>
+            <p>
+              Identify errors, missing information and duplicate
+              records, helping businesses maintain accurate,
+              organised and reliable student data.
+            </p>
+          </div>
+
+          <div class="project-card">
+            <h3>Smart enquiry management</h3>
+            <p>
+              Automatically filter spam, identify genuine enquiries from
+              prospective customers, and organise incoming
+              enquiries so potential new clients are easier to manage and follow up.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">See it in action</div>
+          <h2>Video demonstrations.</h2>
+          <p>
+            Watch the workflows running and see how these practical automations work.
+          </p>
+        </div>
+
+        <div class="videos-grid">
+          <div class="video-card">
+            <h3>Customer feedback analysis</h3>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="example_1_thumbnail.png">
+                <source src="example_1.mp4" type="video/mp4">
+                Your browser cannot play this video.
+              </video>
+            </div>
+            <p class="video-note">AI analyses feedback, identifies themes and highlights useful insights.</p>
+          </div>
+
+          <div class="video-card">
+            <h3>Automated data checking</h3>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="example_2_thumbnail.png">
+                <source src="example_2.mp4" type="video/mp4">
+                Your browser cannot play this video.
+              </video>
+            </div>
+            <p class="video-note">Identify errors, inconsistencies and duplicate records automatically.</p>
+          </div>
+
+          <div class="video-card">
+            <h3>Customer enquiry management</h3>
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="example_3_thumbnail.png">
+                <source src="example_3.mp4" type="video/mp4">
+                Your browser cannot play this video.
+              </video>
+            </div>
+            <p class="video-note">Filter likely spam so genuine enquiries get more attention.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Make more time for what matters.</h2>
+        <p>
+          The best automation isn't about adding more technology.
+          It's about making everyday business easier. Discover what could
+          be improved, simplified or automated.
+        </p>
+        <a class="button"
+           href="https://whitehill.app.n8n.cloud/form/2c0ecbd4-2a4e-4fdf-bb25-ae58bf17f2e3"
+           target="_blank" rel="noopener noreferrer">Start a conversation</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Hammersley. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Pause other videos when one starts playing.
+    document.addEventListener('play', function(event) {
+      const videos = document.querySelectorAll('video');
+      videos.forEach(function(video) {
+        if (video !== event.target) {
+          video.pause();
+        }
+      });
+    }, true);
+  </script>
+</body>
+</html>
