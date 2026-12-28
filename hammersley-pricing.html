@@ -42,20 +42,17 @@
     }
 
 
-.nav {
-  min-height: 82px;
+.nav-links {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
-    .nav-link {
-  color: #FFFFFF;
-  text-decoration: none;
-  font-size: .9rem;
-  border-bottom: 1px solid transparent;
-  transition: color .2s ease;
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold-light);
 }
 
 .nav-link:hover {
